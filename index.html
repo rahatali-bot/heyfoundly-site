@@ -57,6 +57,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 .links a:hover{color:var(--fg)}
 .links .pill{color:var(--fg);border:1px solid var(--edge);background:var(--glass);padding:9px 16px;border-radius:999px;backdrop-filter:blur(8px)}
 @media (max-width:680px){.links a:not(.pill){display:none}}
+@media (max-width:420px){.logo{font-size:1.45rem;gap:8px}.links{gap:8px}.links .pill{padding:8px 11px;font-size:.82rem;white-space:nowrap}.sndhint{width:calc(100vw - 24px);border-radius:18px;font-size:.82rem}.sndhint button{white-space:nowrap;padding:8px 10px}#sndTxt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}nav .wrap{gap:8px}}
 
 /* hero */
 .hero{position:relative;min-height:min(860px,100svh);display:flex;align-items:flex-end;margin-top:calc(-1 * env(safe-area-inset-top,0px));isolation:isolate}
@@ -251,6 +252,32 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
 /* 07/12 big monitors: scale the whole design up so it looks like the laptop view, not a narrow strip */
 @media (min-width:1800px){html{font-size:125%}.wrap{max-width:1420px}}
 @media (min-width:2300px){html{font-size:150%}.wrap{max-width:1700px}}
+
+/* menu makeovers */
+.mk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+@media (max-width:860px){.mk{grid-template-columns:1fr;gap:22px}}
+.mk-stage{position:relative;justify-self:center;width:min(100%,calc(84vh * .8));aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--edge);background:var(--bg-2);box-shadow:0 40px 90px -50px var(--ember);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.mk-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.mk-stage .bf{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.mk-line{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--sun);box-shadow:0 0 18px rgba(255,225,77,.7);pointer-events:none}
+.mk-knob{position:absolute;top:50%;left:var(--p,50%);width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;background:var(--sun);color:#050505;display:grid;place-items:center;font:700 1rem/1 var(--body);box-shadow:0 8px 30px -6px rgba(0,0,0,.7);border:0;cursor:ew-resize}
+.mk-knob:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mk-lab{position:absolute;bottom:14px;font:600 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;border-radius:999px;background:rgba(6,9,15,.78);backdrop-filter:blur(8px);color:var(--fg);pointer-events:none}
+.mk-lab.b{left:14px}.mk-lab.a{right:14px;color:var(--sun)}
+.mk-badge{position:absolute;left:50%;top:14px;transform:translateX(-50%);white-space:nowrap;font:700 .7rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:var(--sun);color:#050505;pointer-events:none}
+@media (max-width:600px){.mk-badge{font-size:.58rem;padding:6px 9px;top:10px}.mk-lab{font-size:.6rem;padding:6px 8px;bottom:10px}.mk-lab.b{left:10px}.mk-lab.a{right:10px}.mk-knob{width:38px;height:38px}}
+.mk-side{display:grid;gap:18px;min-width:0}
+.mk-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.mk-tabs button{border:1px solid var(--edge);background:var(--glass);color:var(--fg);border-radius:999px;padding:9px 14px;font:600 .85rem var(--body);cursor:pointer}
+.mk-tabs button[aria-selected="true"]{background:var(--sun);color:#050505;border-color:transparent}
+.mk-card{border-radius:20px;padding:24px;background:var(--glass);border:1px solid var(--edge);display:grid;gap:10px}
+.mk-card .k{font:500 .75rem var(--mono);color:var(--cyan);letter-spacing:.14em;text-transform:uppercase}
+.mk-card h3{margin:0;font:400 2rem/1 var(--display);text-transform:uppercase}
+.mk-card ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:#c9d2df;font-size:.95rem}
+.mk-card li{display:grid;grid-template-columns:14px 1fr;gap:10px}
+.mk-card li::before{content:"";width:8px;height:8px;margin-top:.5em;border-radius:2px;background:var(--ember);box-shadow:0 0 10px var(--ember)}
+.mk-note{color:var(--dim);font-size:.88rem;border-left:2px solid var(--sun);padding-left:14px;margin:0}
+.mk-hint{color:var(--dim);font:500 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0}
 </style>
 
 <nav>
@@ -299,7 +326,39 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
       <div class="card"><span class="k">Social</span><h3>Social media that talks back</h3><p>Posts written for you, plus fast, friendly replies to every comment, message and mention on Instagram, Facebook, TikTok and X, in your voice.</p></div>
       <div class="card" style="--glow:rgba(79,227,255,.22)"><span class="k">Reviews</span><h3>Every review answered</h3><p>We reply to every Google review, thank the happy ones, calm the unhappy ones, and help you ask regulars for more. Never fake reviews.</p></div>
       <div class="card" style="--glow:rgba(255,179,71,.22)"><span class="k">Search + AI</span><h3>In the answer, not on page 3</h3><p>Your Google profile, website, listings and the details AI assistants read, kept sharp, so you come up when someone nearby asks.</p></div>
-      <div class="card" style="--glow:rgba(255,90,31,.24)"><span class="k">Menu</span><h3>A menu that makes them hungry</h3><p>We photograph your real dishes, make them look their best, and lay out a clean, easy menu for your counter board, menu screens, Google and the delivery apps. Real food, never stock photos.</p></div>
+      <div class="card" style="--glow:rgba(255,90,31,.24)"><span class="k">Menu</span><h3>A menu that makes them hungry</h3><p>Snap your real dishes on your phone and send them over. We make them look their best and lay out a clean, easy menu for your counter board, menu screens, Google and the delivery apps. Your real food, never stock photos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="menus">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Menu makeovers</p><h2>Before. After. <span class="sun">Hungry.</span></h2><p class="lead" style="margin-top:0">Same dishes. Same prices. One looks tired, one makes people order.</p></div>
+    <div class="mk">
+      <div class="mk-stage" id="mkStage" style="--p:50%">
+        <img class="af" id="mkAfter" src="img/menus/chicken-after.webp" alt="After: clean Golden Wing example menu with food photos and aligned prices" width="1600" height="2000" loading="lazy" decoding="async">
+        <img class="bf" id="mkBefore" src="img/menus/chicken-before.webp" alt="Before: cluttered, faded Golden Wing example menu board" width="1600" height="2000" loading="lazy" decoding="async">
+        <span class="mk-line"></span>
+        <span class="mk-lab b">Before</span><span class="mk-lab a">After</span>
+        <span class="mk-badge">Example makeover</span>
+        <button class="mk-knob" id="mkKnob" type="button" role="slider" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">&#8596;</button>
+      </div>
+      <div class="mk-side">
+        <p class="mk-hint">Drag the yellow line &middot; pick a shop</p>
+        <div class="mk-tabs" id="mkTabs" role="tablist" aria-label="Example shops">
+          <button type="button" role="tab" aria-selected="true" data-i="0">Chicken shop</button>
+          <button type="button" role="tab" aria-selected="false" data-i="1">Kebab house</button>
+          <button type="button" role="tab" aria-selected="false" data-i="2">Pizza</button>
+          <button type="button" role="tab" aria-selected="false" data-i="3">Curry house</button>
+          <button type="button" role="tab" aria-selected="false" data-i="4">Caf&eacute;</button>
+        </div>
+        <div class="mk-card" aria-live="polite">
+          <span class="k" id="mkKind">Example makeover &middot; Chicken shop</span>
+          <h3 id="mkName">Golden Wing</h3>
+          <ul id="mkList"></ul>
+        </div>
+        <p class="mk-note">Examples made by HeyFoundly to show the style. Shop names are made up. For your shop: snap your real dishes on your phone, send them to us, and we make them shine.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -529,6 +588,32 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
   function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email';},1600);}
   function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('addr'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
   try{navigator.clipboard.writeText(t).then(done,sel);}catch(e){sel();}});
+
+(()=>{
+  const C=[
+    ["chicken","Chicken shop","Golden Wing",["16 dishes in 4 clear sections","Every price lined up, one font","Hot wings, burger and loaded fries up top"]],
+    ["kebab","Kebab house","Silver Spit",["15 dishes in 4 clear sections","Platters and sides easy to find","Doner, mixed grill and shish up top"]],
+    ["pizza","Pizza takeaway","Moonlight Pizza Co.",["14 dishes in 4 clear sections","10\" and 12\" prices in neat columns","Margherita, pepperoni and garlic bread up top"]],
+    ["curry","Curry house","Saffron Lantern",["14 dishes in 3 clear sections","Mains first, rice and breads together","Tikka masala, biryani and bhaji up top"]],
+    ["cafe","Caf\u00e9","Little Kettle",["15 items in 4 clear sections","Light, calm colours for a caf\u00e9","Full English, flat white and toastie up top"]]];
+  const st=document.getElementById("mkStage");if(!st)return;
+  const knob=document.getElementById("mkKnob"),af=document.getElementById("mkAfter"),bf=document.getElementById("mkBefore");
+  const set=v=>{v=Math.max(0,Math.min(100,v));st.style.setProperty("--p",v+"%");knob.setAttribute("aria-valuenow",Math.round(v))};
+  const at=e=>{const r=st.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+  let drag=false;
+  st.addEventListener("pointerdown",e=>{drag=true;st.setPointerCapture(e.pointerId);at(e)});
+  st.addEventListener("pointermove",e=>{if(drag)at(e)});
+  ["pointerup","pointercancel"].forEach(t=>st.addEventListener(t,()=>{drag=false}));
+  knob.addEventListener("keydown",e=>{const v=+knob.getAttribute("aria-valuenow");if(e.key==="ArrowLeft"){set(v-5);e.preventDefault()}if(e.key==="ArrowRight"){set(v+5);e.preventDefault()}});
+  const show=i=>{const [id,kind,name,pts]=C[i];
+    af.src="img/menus/"+id+"-after.webp";bf.src="img/menus/"+id+"-before.webp";
+    af.alt="After: clean "+name+" example menu with food photos and aligned prices";bf.alt="Before: cluttered, faded "+name+" example menu board";
+    document.getElementById("mkKind").textContent="Example makeover \u00b7 "+kind;document.getElementById("mkName").textContent=name;
+    document.getElementById("mkList").innerHTML=pts.map(p=>"<li>"+p+"</li>").join("");
+    document.querySelectorAll("#mkTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.i==i));set(50)};
+  document.getElementById("mkTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+  show(0);
+})();
 </script>
 
 </html>
