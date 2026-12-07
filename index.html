@@ -278,6 +278,188 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
 .mk-card li::before{content:"";width:8px;height:8px;margin-top:.5em;border-radius:2px;background:var(--ember);box-shadow:0 0 10px var(--ember)}
 .mk-note{color:var(--dim);font-size:.88rem;border-left:2px solid var(--sun);padding-left:14px;margin:0}
 .mk-hint{color:var(--dim);font:500 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0}
+
+/* 07/12 "See it working": one demo per service, tablet first */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.card{grid-template-rows:auto auto 1fr auto}
+.card::before{pointer-events:none}
+.see{position:relative;z-index:1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,225,77,.1);border:1px solid rgba(255,225,77,.45);color:var(--sun);font:700 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.see:hover,.see:active{background:var(--sun);color:#050505}
+.ex{display:inline-block;vertical-align:middle;font:700 .68rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--sun);color:#050505}
+.back{justify-self:start;color:var(--dim);font:500 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:10px 0}
+.demo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+@media (max-width:860px){.demo{grid-template-columns:1fr;gap:22px}}
+.seg{display:inline-flex;padding:5px;gap:4px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);justify-self:start}
+.seg button{min-height:46px;min-width:110px;border:0;border-radius:999px;background:transparent;color:var(--fg);font:700 .85rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sun);color:#050505}
+.replay{justify-self:start;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--fg);font:700 .8rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+body.demo-in #fun,body.demo-in .buddy,body.demo-in .trail,body.demo-in .wm.lit{opacity:0}
+#fun,.buddy,.trail,.wm.lit{transition:opacity .4s}
+@media (max-width:600px){#fun{display:none}}
+
+/* screens: a TV menu board */
+.tv-wrap{display:grid;justify-items:center;gap:26px}
+.tv{position:relative;width:min(100%,calc((100svh - 8rem) * 16 / 9));padding:clamp(5px,.9vw,14px);border-radius:clamp(8px,1.1vw,18px);background:linear-gradient(160deg,#25272c,#08090b 60%);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 140px -40px rgba(255,176,32,.45),0 40px 60px -40px #000}
+.tv::after{content:"";position:absolute;inset:clamp(5px,.9vw,14px);border-radius:4px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 35%)}
+.tv-ex{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap}
+.tv-scr{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:radial-gradient(80% 90% at 80% 0%,#3a1c0a,#1a0f08 60%);color:#fff4e0;container-type:inline-size;display:grid;grid-template-rows:7.4cqw 1fr 3.8cqw;font-family:var(--body)}
+.tv-top{display:flex;align-items:center;justify-content:space-between;padding:0 2.2cqw;gap:2cqw}
+.tv-logo{font:400 4.1cqw/1 var(--display);color:#ffb020;letter-spacing:.02em;text-transform:uppercase}
+.tv-logo small{display:block;font:600 1.1cqw/1 var(--body);letter-spacing:.2em;color:#fff4e0;opacity:.75;margin-top:.5cqw}
+.tv-info{display:flex;align-items:center;gap:1.2cqw;font:700 1.15cqw/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.tv-info span{padding:.7cqw 1.1cqw;border-radius:99px;border:.12cqw solid rgba(255,244,224,.35)}
+.tv-info b{font:400 2.4cqw/1 var(--display);letter-spacing:.04em;color:#ffb020}
+.tv-body{display:grid;grid-template-columns:1.12fr 1fr;gap:1.8cqw;padding:0 2.2cqw 1.6cqw;min-height:0}
+.tv-hero{position:relative;border-radius:1.2cqw;overflow:hidden;background:#000}
+.tv-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.2s ease}
+.tv-slide.on{opacity:1}
+.tv-slide img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06)}
+.tv.run .tv-slide.on img{animation:kb 7s ease-out forwards}
+.tv.run .tv-slide:nth-child(2).on img{animation-name:kb2}
+.tv.run .tv-slide:nth-child(3).on img{animation-name:kb3}
+@keyframes kb{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.2) translate(-3%,-2%)}}
+@keyframes kb2{from{transform:scale(1.2) translate(3%,0)}to{transform:scale(1.06) translate(-2%,1%)}}
+@keyframes kb3{from{transform:scale(1.08) translate(0,3%)}to{transform:scale(1.22) translate(2%,-2%)}}
+.tv-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:6cqw 1.8cqw 1.6cqw;background:linear-gradient(transparent,rgba(10,5,2,.92));display:grid;gap:.5cqw}
+.tv-slide figcaption b{font:400 4cqw/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.tv-slide figcaption span{font:500 1.25cqw/1.3 var(--body);opacity:.85}
+.tv-slide figcaption i{position:absolute;right:1.8cqw;bottom:1.6cqw;font:400 3.4cqw/1 var(--display);font-style:normal;color:#1a0f08;background:#ffb020;padding:.7cqw 1.3cqw;border-radius:1cqw;transform:rotate(-3deg)}
+.tv-side{display:grid;grid-template-rows:1fr auto;gap:1.4cqw;min-height:0}
+.tv-menu{display:grid;grid-template-columns:1fr 1fr;gap:0 1.8cqw;align-content:start}
+.tv-menu h4{margin:0 0 .4cqw;font:400 1.9cqw/1.25 var(--display);color:#ffb020;text-transform:uppercase;letter-spacing:.04em}
+.tv-menu h4+div{margin-bottom:.9cqw}
+.tv-row{display:flex;align-items:baseline;gap:.6cqw;font:600 1.22cqw/1.55 var(--body);padding:0 .5cqw;margin:0 -.5cqw;border-radius:.5cqw;transition:background .5s,color .5s}
+.tv-row u{flex:1;border-bottom:.14cqw dotted rgba(255,244,224,.3);text-decoration:none;transform:translateY(-.35cqw)}
+.tv-row em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700}
+.tv-row.hl{background:#ffb020;color:#1a0f08}
+.tv-row.hl u{border-color:rgba(26,15,8,.4)}
+.tv-deal{position:relative;overflow:hidden;border-radius:1.2cqw;background:linear-gradient(120deg,#e6391f,#ff7a1a);height:11.5cqw;box-shadow:0 0 3cqw -0.5cqw rgba(230,57,31,.7)}
+.tv-deal>small{position:absolute;left:1.6cqw;top:1.2cqw;font:700 1.05cqw/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#fff4e0;z-index:1}
+.tv-d{position:absolute;inset:0;padding:3.2cqw 1.6cqw 1.2cqw;display:flex;align-items:flex-end;justify-content:space-between;gap:1.4cqw;opacity:0;transform:translateY(40%);transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
+.tv-d.on{opacity:1;transform:none}
+.tv-d.gone{opacity:0;transform:translateY(-40%)}
+.tv-d b{font:400 2.5cqw/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.tv-d b span{display:block;font:500 1.15cqw/1.3 var(--body);text-transform:none;letter-spacing:0;opacity:.9;margin-top:.5cqw}
+.tv-d i{font:400 4.2cqw/1 var(--display);font-style:normal;color:#ffe14d;white-space:nowrap;text-shadow:0 .3cqw 0 rgba(0,0,0,.25)}
+.tv-tick{background:#ffb020;color:#1a0f08;overflow:hidden;display:flex;align-items:center}
+.tv-tick div{display:flex;gap:3cqw;white-space:nowrap;width:max-content;font:400 1.75cqw/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.tv-tick span::before{content:"\2605  ";color:#e6391f}
+.tv.run .tv-tick div{animation:slide 30s linear infinite}
+.tv-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
+.tv-pts>*{min-width:0;border-left:2px solid var(--sun);padding-left:14px;display:grid;gap:4px}
+.tv-pts p{color:var(--dim);font-size:.92rem}
+@media (max-width:760px){.tv-pts{grid-template-columns:1fr}}
+
+/* delivery apps: a generic app listing on a phone */
+.ph{position:relative;justify-self:center;height:min(40rem,calc(100svh - 7rem));aspect-ratio:9/18.6;max-width:100%;padding:.6rem;border-radius:2.8rem;background:linear-gradient(150deg,#2a2c31,#0b0c0e);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px -40px rgba(79,227,255,.45),0 30px 60px -30px #000}
+.ph-scr{position:relative;height:100%;border-radius:2.2rem;overflow:hidden;background:#fff;color:#15171c;font-size:16px}
+.ph-isl{position:absolute;top:.55rem;left:50%;transform:translateX(-50%);width:30%;height:1.4rem;border-radius:99px;background:#000;z-index:3}
+.ph-bar{position:absolute;inset:0 0 auto;height:2.4rem;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 1.5rem;font:600 .75rem/1 var(--body);background:rgba(255,255,255,.92)}
+.pg{position:absolute;inset:2.4rem 0 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;transition:opacity .45s,transform .45s;padding-bottom:1.5rem}
+.pg::-webkit-scrollbar{display:none}
+[data-v="before"] .pg.af,[data-v="after"] .pg.bf{opacity:0;transform:scale(.97);pointer-events:none}
+[data-v="before"] .af-t,[data-v="after"] .bf-t{display:none}
+.ap-cov{height:8.5rem;position:relative;background:#e3e4e8;display:grid;place-items:center;color:#a3a6ae}
+.ap-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap-cov svg{width:2.4rem;height:2.4rem}
+.ap-in{padding:.9rem 1rem 0;display:grid;gap:.7rem}
+.ap-name{font:800 1.2rem/1.15 var(--body);display:flex;align-items:center;gap:.6rem}
+.ap-name i{width:2.3rem;height:2.3rem;flex:none;border-radius:50%;display:grid;place-items:center;font:400 .95rem/1 var(--display);font-style:normal;color:#ffb020;background:#1a0f08;margin-top:-1.8rem;border:3px solid #fff}
+.ap-meta{font:500 .75rem/1.4 var(--body);color:#6b6f7a}
+.ap-meta b{color:#15171c}
+.ap-deal{border-radius:.9rem;padding:.75rem .9rem;background:linear-gradient(120deg,#5b3df5,#8a6bff);color:#fff;display:grid;gap:.15rem}
+.ap-deal small{font:700 .62rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ap-deal b{font:800 .92rem/1.25 var(--body)}
+.ap-h{font:800 .95rem/1.2 var(--body);margin-top:.3rem}
+.ap-it{display:grid;grid-template-columns:1fr auto;gap:.75rem;padding:.65rem 0;border-bottom:1px solid #ececf0;align-items:center}
+.ap-it b{display:block;font:700 .86rem/1.25 var(--body)}
+.ap-it p{font:400 .72rem/1.35 var(--body);color:#6b6f7a;margin-top:.2rem}
+.ap-it em{display:block;font:600 .8rem/1 var(--body);font-style:normal;margin-top:.35rem}
+.ap-it img{width:5.2rem;height:5.2rem;border-radius:.7rem;object-fit:cover;display:block}
+.ap-tag{display:inline-block;font:700 .6rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:.3rem .45rem;border-radius:.35rem;background:#efeaff;color:#5b3df5;margin-bottom:.3rem}
+.ap-tag.top{background:#fff1d6;color:#a35b00}
+.ap-rev{border-radius:.9rem;background:#f4f4f7;padding:.75rem .85rem;display:grid;gap:.3rem;font:400 .76rem/1.4 var(--body)}
+.ap-rev .st{color:#f5a400;letter-spacing:.1em;font-size:.8rem}
+.ap-rev .st s{color:#c9cbd2;text-decoration:none}
+.ap-rev small{color:#6b6f7a;font-size:.68rem}
+.ap-rep{border-left:3px solid #5b3df5;padding:.2rem 0 .2rem .6rem;color:#33363e}
+.ap-rep b{display:block;font-size:.7rem;color:#5b3df5}
+.ap-none{color:#b2453a;font:600 .68rem/1 var(--body)}
+.ap-ex{position:absolute;right:.7rem;top:.7rem;z-index:1}
+.dl-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.dl-list li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;color:#c9d2df;font-size:.95rem}
+.dl-list li::before{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 .75rem/1 var(--body);margin-top:1px}
+[data-v="before"] .dl-list li::before{content:"\2715";background:rgba(255,90,31,.18);color:var(--ember)}
+[data-v="after"] .dl-list li::before{content:"\2713";background:rgba(92,242,160,.16);color:#5cf2a0}
+.dl-list b{color:var(--fg)}
+
+/* reviews: a generic review card with replies typing in */
+.rv-pan{border-radius:22px;background:#fff;color:#15171c;padding:18px;display:grid;gap:14px;box-shadow:0 40px 90px -50px rgba(79,227,255,.5);min-height:31rem;align-content:start}
+.rv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 1rem/1.2 var(--body)}
+.rv-head small{display:block;font:500 .78rem var(--body);color:#6b6f7a}
+.rv{border:1px solid #ececf0;border-radius:16px;padding:14px;display:grid;gap:8px;font:400 .92rem/1.45 var(--body);transition:opacity .5s,transform .5s}
+.rv.wait{opacity:.25;transform:translateY(8px)}
+.rv-who{display:flex;align-items:center;gap:10px;font:700 .88rem/1.2 var(--body)}
+.rv-who i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+.rv-who small{display:block;font-weight:500;color:#6b6f7a;font-size:.74rem}
+.rv .st{color:#f5a400;letter-spacing:.12em}
+.rv .st s{color:#d3d5db;text-decoration:none}
+.rv-rep{border-left:3px solid #ffb020;background:#fff8e8;border-radius:0 12px 12px 0;padding:10px 12px;display:grid;gap:4px;color:#33363e;visibility:hidden}
+.rv-rep.show{visibility:visible}
+.rv-rep .rest{color:transparent}
+.rv-rep b .dots{margin-left:8px;padding:0;vertical-align:middle}
+.rv-rep b{font:700 .78rem/1.2 var(--body);color:#a35b00}
+.rv-rep p{max-width:none;min-height:1.45em}
+.rv-rep .tp.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-right:-2px;vertical-align:-2px;background:#a35b00;animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.dots{display:inline-flex;gap:4px;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.4;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:1;transform:translateY(-3px)}}
+
+/* search + AI: a generic assistant chat */
+.ai{border-radius:22px;background:rgba(11,18,32,.85);border:1px solid var(--edge);padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:31rem;box-shadow:0 40px 90px -50px var(--ember)}
+.ai-top{display:flex;align-items:center;gap:10px;font:600 .9rem/1 var(--body);color:var(--dim)}
+.ai-top .ex{margin-left:auto}
+.ai-log{display:grid;gap:14px;align-content:start}
+.ai-q{justify-self:end;max-width:85%;background:rgba(79,227,255,.14);border:1px solid rgba(79,227,255,.35);border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:.95rem}
+.ai-a{display:grid;gap:10px;font-size:.93rem;color:#c9d2df;animation:tin .5s ease both}
+.ai-a p{max-width:none}
+.ai-blur{display:grid;gap:8px}
+.ai-blur div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--edge)}
+.ai-blur span{filter:blur(4px);user-select:none}
+.ai-st{justify-self:start;font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.ai-st.no{background:rgba(255,90,31,.16);color:var(--ember);border:1px solid rgba(255,90,31,.5)}
+.ai-st.yes{background:rgba(92,242,160,.14);color:#5cf2a0;border:1px solid rgba(92,242,160,.5)}
+.ai .hit{margin-top:0}
+.ai .hit .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ai .hit .acts span{font:700 .72rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--fg)}
+.ai-in{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.35);border:1px solid var(--edge);border-radius:999px;padding:12px 16px;font:500 .9rem var(--mono);color:var(--fg);min-height:48px}
+#aiIn{flex:1;min-width:0}
+.dots[hidden]{display:none}
+#aiIn:empty::before{content:"Ask anything";color:var(--dim)}
+/* 07/12 wide screens: fill the empty side margins with life (behind content, only outside the column) */
+:root{--col:1120px;--sidemask:linear-gradient(90deg,#000 calc(50% - var(--col)/2 - 30px),transparent calc(50% - var(--col)/2 + 30px),transparent calc(50% + var(--col)/2 - 30px),#000 calc(50% + var(--col)/2 + 30px));--midmask:linear-gradient(90deg,transparent calc(50% - var(--col)/2 - 30px),#000 calc(50% - var(--col)/2 + 30px),#000 calc(50% + var(--col)/2 - 30px),transparent calc(50% + var(--col)/2 + 30px))}
+@media (min-width:1800px){:root{--col:1420px}}
+@media (min-width:2300px){:root{--col:1700px}}
+.wm-side,#sides{display:none}
+@media (min-width:1600px){
+  .wm:not(.lit):not(.wm-side){-webkit-mask-image:var(--midmask);mask-image:var(--midmask)}
+  .wm-side{display:block;-webkit-mask-image:var(--sidemask);mask-image:var(--sidemask)}
+  .wm-side .wmt{font-size:clamp(1.5rem,1.5vw,2.3rem);gap:46px 74px;color:rgba(255,255,255,.085)}
+  .wm-side .wmt span:nth-child(3n){color:rgba(255,225,77,.12)}
+  .wm-side .wmt span:nth-child(5n){color:rgba(255,90,31,.11)}
+  .wm.lit{-webkit-mask-image:radial-gradient(circle 190px at var(--mx,-999px) var(--my,-999px),#000 25%,transparent 72%),var(--midmask);mask-image:radial-gradient(circle 190px at var(--mx,-999px) var(--my,-999px),#000 25%,transparent 72%),var(--midmask);-webkit-mask-composite:source-in;mask-composite:intersect}
+  #sides{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+}
+.sd{position:absolute;left:0;top:0;will-change:transform}
+.sd>*{display:block;animation:sdf var(--t,9s) ease-in-out infinite alternate}
+@keyframes sdf{from{transform:translateY(-12px) rotate(-5deg)}to{transform:translateY(12px) rotate(5deg)}}
+.sd-b{background:rgba(11,18,32,.72);border:1px solid rgba(255,255,255,.13);border-radius:16px 16px 16px 4px;padding:10px 14px;font:600 .92rem/1.3 var(--body);color:#dfe6f1;white-space:nowrap;box-shadow:0 14px 34px -16px #000}
+.sd-b b{display:block;color:var(--sun);letter-spacing:.12em;font-size:.78rem}
+.sd-s{color:var(--sun);text-shadow:0 0 18px rgba(255,225,77,.7);line-height:1}
+.sd-i svg{display:block;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px currentColor)}
+@media (prefers-reduced-motion:reduce){.sd>*{animation:none}}
 </style>
 
 <nav>
@@ -313,6 +495,8 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
 </header>
 <div class="wm" aria-hidden="true"><div class="wmt" id="wm"></div></div>
 <div class="wm lit" aria-hidden="true"><div class="wmt" id="wm2"></div></div>
+<div class="wm wm-side" aria-hidden="true"><div class="wmt" id="wm3"></div></div>
+<div id="sides" aria-hidden="true"></div>
 
 <div class="ticker" aria-hidden="true"><div>
   <span>Instagram replies</span><span>Google reviews answered</span><span>TikTok comments</span><span>Facebook messages</span><span>X mentions</span><span>Google Business profile</span><span>AI answer tracking</span><span>Menu photos &amp; menus</span><span>TV menu screens</span><span>Uber Eats &amp; Deliveroo</span><span>Monthly report</span>
@@ -323,19 +507,19 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
   <div class="wrap">
     <div class="head"><p class="eyebrow">What we do</p><h2>Your front door, open 24/7</h2></div>
     <div class="cards">
-      <div class="card"><span class="k">Social</span><h3>Social media that talks back</h3><p>Posts written for you, plus fast, friendly replies to every comment, message and mention on Instagram, Facebook, TikTok and X, in your voice.</p></div>
-      <div class="card" style="--glow:rgba(79,227,255,.22)"><span class="k">Reviews</span><h3>Every review answered</h3><p>We reply to every Google review, thank the happy ones, calm the unhappy ones, and help you ask regulars for more. Never fake reviews.</p></div>
-      <div class="card" style="--glow:rgba(255,179,71,.22)"><span class="k">Search + AI</span><h3>In the answer, not on page 3</h3><p>Your Google profile, website, listings and the details AI assistants read, kept sharp, so you come up when someone nearby asks.</p></div>
-      <div class="card" style="--glow:rgba(255,90,31,.24)"><span class="k">Menu</span><h3>A menu that makes them hungry</h3><p>Snap your real dishes on your phone and send them over. We make them look their best and lay out a clean, easy menu for your counter board, menu screens, Google and the delivery apps. Your real food, never stock photos.</p></div>
-      <div class="card" style="--glow:rgba(255,225,77,.2)"><span class="k">Screens</span><h3>Menu screens that sell</h3><p>Bright TV menu boards for your counter, with your prices and short clips of your real food moving on screen. We keep them fresh every month, so your best dishes and deals are always the first thing people see.</p></div>
-      <div class="card" style="--glow:rgba(79,227,255,.2)"><span class="k">Delivery apps</span><h3>Win more orders on the apps</h3><p>We tune your Uber Eats and Deliveroo pages: better photos, mouth-watering descriptions, your best sellers up top, smart deals, and a reply to every app review. You add us as a team member, so we never need your password.</p></div>
+      <div class="card"><span class="k">Social</span><h3>Social media that talks back</h3><p>Posts written for you, plus fast, friendly replies to every comment, message and mention on Instagram, Facebook, TikTok and X, in your voice.</p><a class="see" href="#social">See it working →</a></div>
+      <div class="card" style="--glow:rgba(79,227,255,.22)"><span class="k">Reviews</span><h3>Every review answered</h3><p>We reply to every Google review, thank the happy ones, calm the unhappy ones, and help you ask regulars for more. Never fake reviews.</p><a class="see" href="#reviews">See it working →</a></div>
+      <div class="card" style="--glow:rgba(255,179,71,.22)"><span class="k">Search + AI</span><h3>In the answer, not on page 3</h3><p>Your Google profile, website, listings and the details AI assistants read, kept sharp, so you come up when someone nearby asks.</p><a class="see" href="#search">See it working →</a></div>
+      <div class="card" style="--glow:rgba(255,90,31,.24)"><span class="k">Menu</span><h3>A menu that makes them hungry</h3><p>Snap your real dishes on your phone and send them over. We make them look their best and lay out a clean, easy menu for your counter board, menu screens, Google and the delivery apps. Your real food, never stock photos.</p><a class="see" href="#menus">See it working →</a></div>
+      <div class="card" style="--glow:rgba(255,225,77,.2)"><span class="k">Screens</span><h3>Menu screens that sell</h3><p>Bright TV menu boards for your counter, with your prices and short clips of your real food moving on screen. We keep them fresh every month, so your best dishes and deals are always the first thing people see.</p><a class="see" href="#screens">See it working →</a></div>
+      <div class="card" style="--glow:rgba(79,227,255,.2)"><span class="k">Delivery apps</span><h3>Win more orders on the apps</h3><p>We tune your Uber Eats and Deliveroo pages: better photos, mouth-watering descriptions, your best sellers up top, smart deals, and a reply to every app review. You add us as a team member, so we never need your password.</p><a class="see" href="#apps">See it working →</a></div>
     </div>
   </div>
 </section>
 
-<section id="menus">
+<section id="menus" class="demo-sec">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Menu makeovers</p><h2>Before. After. <span class="sun">Hungry.</span></h2><p class="lead" style="margin-top:0">Same dishes. Same prices. One looks tired, one makes people order.</p></div>
+    <div class="head"><a class="back" href="#services">↑ All services</a><p class="eyebrow">Menu makeovers</p><h2>Before. After. <span class="sun">Hungry.</span></h2><p class="lead" style="margin-top:0">Same dishes. Same prices. One looks tired, one makes people order.</p></div>
     <div class="mk">
       <div class="mk-stage" id="mkStage" style="--p:50%">
         <img class="af" id="mkAfter" src="img/menus/chicken-after.webp" alt="After: clean Golden Wing example menu with food photos and aligned prices" width="1600" height="2000" loading="lazy" decoding="async">
@@ -365,9 +549,214 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
   </div>
 </section>
 
-<section style="padding-top:0">
+<section id="screens" class="demo-sec" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">A reply, the HeyFoundly way</p><h2>Quick. Warm. In your voice.</h2></div>
+    <div class="head"><a class="back" href="#services">↑ All services</a><p class="eyebrow">Menu screens</p><h2>A menu board that <span class="sun">moves.</span></h2><p class="lead" style="margin-top:0">This is how your counter TV could look: your food slowly moving, prices clear, today's deal changing on its own.</p></div>
+    <div class="tv-wrap">
+      <div class="tv" id="tv">
+        <span class="ex tv-ex">Example screen</span>
+        <div class="tv-scr" role="img" aria-label="Example TV menu board for Golden Wing, a made-up chicken shop: rotating food photos, menu with prices, deal of the day">
+          <div class="tv-top">
+            <div class="tv-logo">Golden Wing<small>Fried chicken · Burgers</small></div>
+            <div class="tv-info"><span>100% Halal</span><span>Open till 2am</span><b id="tvClock">21:30</b></div>
+          </div>
+          <div class="tv-body">
+            <div class="tv-hero">
+              <figure class="tv-slide on" data-hl="w"><img src="img/demo/wings.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><figcaption><b>Hot Wings</b><span>Crispy, saucy, fried fresh to order</span><i>6 for £3.99</i></figcaption></figure>
+              <figure class="tv-slide" data-hl="b"><img src="img/demo/burger.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><figcaption><b>Fillet Burger Meal</b><span>Golden fillet, chips and a can</span><i>£5.49</i></figcaption></figure>
+              <figure class="tv-slide" data-hl="f"><img src="img/demo/fries.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><figcaption><b>Loaded Chicken Fries</b><span>Chicken, cheese, slaw, garlic mayo</span><i>£4.49</i></figcaption></figure>
+            </div>
+            <div class="tv-side">
+              <div class="tv-menu">
+                <div>
+                  <h4>Chicken</h4><div>
+                  <div class="tv-row">2pc Chicken &amp; Chips<u></u><em>4.99</em></div>
+                  <div class="tv-row">3pc Chicken &amp; Chips<u></u><em>5.99</em></div>
+                  <div class="tv-row" data-hl="w">6 Hot Wings<u></u><em>3.99</em></div>
+                  <div class="tv-row">10 Wings &amp; Chips<u></u><em>6.49</em></div>
+                  <div class="tv-row">Popcorn Chicken<u></u><em>3.49</em></div></div>
+                  <h4>Burgers</h4><div>
+                  <div class="tv-row">Fillet Burger<u></u><em>3.49</em></div>
+                  <div class="tv-row" data-hl="b">Fillet Burger Meal<u></u><em>5.49</em></div>
+                  <div class="tv-row">Zinger Tower<u></u><em>4.49</em></div>
+                  <div class="tv-row">Double Cheese Fillet<u></u><em>4.99</em></div></div>
+                </div>
+                <div>
+                  <h4>Sides</h4><div>
+                  <div class="tv-row">Regular Chips<u></u><em>1.79</em></div>
+                  <div class="tv-row" data-hl="f">Loaded Chicken Fries<u></u><em>4.49</em></div>
+                  <div class="tv-row">Coleslaw<u></u><em>1.29</em></div>
+                  <div class="tv-row">Corn on the Cob<u></u><em>1.49</em></div></div>
+                  <h4>Drinks</h4><div>
+                  <div class="tv-row">Can<u></u><em>1.00</em></div>
+                  <div class="tv-row">Bottle 500ml<u></u><em>1.79</em></div>
+                  <div class="tv-row">Milkshake<u></u><em>2.99</em></div></div>
+                </div>
+              </div>
+              <div class="tv-deal">
+                <small>Deal of the day</small>
+                <div class="tv-d on"><b>Wing Wednesday<span>10 Hot Wings, chips and a can</span></b><i>£5.99</i></div>
+                <div class="tv-d"><b>Family Box<span>8 pieces, 4 chips, 1.5L drink</span></b><i>£19.99</i></div>
+                <div class="tv-d"><b>Student Deal<span>Fillet Burger Meal, show your ID</span></b><i>£4.49</i></div>
+              </div>
+            </div>
+          </div>
+          <div class="tv-tick"><div>
+            <span>2pc Chicken &amp; Chips £4.99</span><span>Zinger Tower £4.49</span><span>Fresh chicken every day</span><span>Milkshakes £2.99</span><span>Family Box £19.99</span><span>Order at the counter or on the apps</span>
+            <span>2pc Chicken &amp; Chips £4.99</span><span>Zinger Tower £4.49</span><span>Fresh chicken every day</span><span>Milkshakes £2.99</span><span>Family Box £19.99</span><span>Order at the counter or on the apps</span>
+          </div></div>
+        </div>
+      </div>
+      <div class="tv-pts">
+        <div><h3>Your food, moving</h3><p>Slow, mouth-watering shots of your real dishes, not a static poster.</p></div>
+        <div><h3>Deals that change</h3><p>Lunch deal at noon, family box at night, set once and it runs itself.</p></div>
+        <div><h3>Prices in minutes</h3><p>Price change or new dish? Tell us, and the screen is updated the same day.</p></div>
+      </div>
+      <p class="mk-note" style="justify-self:start">Example screen for a made-up shop. The food photos are real licensed stock photos; for your shop we use your real food.</p>
+    </div>
+  </div>
+</section>
+
+<section id="apps" class="demo-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><a class="back" href="#services">↑ All services</a><p class="eyebrow">Delivery apps</p><h2>Same shop. <span class="sun">More orders.</span></h2><p class="lead" style="margin-top:0">People scroll past a dull listing in a second. Tap Before and After to see what we change.</p></div>
+    <div class="demo" id="dl" data-v="before">
+      <div class="ph">
+        <div class="ph-scr">
+          <span class="ph-isl"></span>
+          <div class="ph-bar"><span>21:30</span><span>●●● ▮</span></div>
+          <!-- BEFORE: dull listing -->
+          <div class="pg bf" aria-label="Before: a dull delivery app listing">
+            <div class="ap-cov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span class="ex ap-ex">Example</span></div>
+            <div class="ap-in">
+              <div class="ap-name">Golden Wing</div>
+              <div class="ap-meta"><b>★ 4.2</b> (210) · Chicken · 1.2 mi · 25–40 min</div>
+              <div class="ap-rev"><span class="st">★★<s>★★★</s></span>Food was cold and it took over an hour.<small>Dan · 3 days ago</small><span class="ap-none">No reply from the restaurant</span></div>
+              <div class="ap-h">Menu</div>
+              <div>
+                <div class="ap-it"><div><b>Can</b><em>£1.00</em></div></div>
+                <div class="ap-it"><div><b>Chicken burger</b><em>£3.49</em></div></div>
+                <div class="ap-it"><div><b>Chips</b><em>£1.79</em></div></div>
+                <div class="ap-it"><div><b>Wings</b><em>£3.99</em></div></div>
+                <div class="ap-it"><div><b>Meal 1</b><em>£5.49</em></div></div>
+                <div class="ap-it"><div><b>Popcorn</b><em>£3.49</em></div></div>
+                <div class="ap-it"><div><b>Corn</b><em>£1.49</em></div></div>
+                <div class="ap-it"><div><b>Fries loaded</b><em>£4.49</em></div></div>
+              </div>
+            </div>
+          </div>
+          <!-- AFTER: a listing that sells -->
+          <div class="pg af" aria-label="After: a delivery app listing with photos, descriptions, best sellers and a deal">
+            <div class="ap-cov"><img src="img/demo/wings.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><span class="ex ap-ex">Example</span></div>
+            <div class="ap-in">
+              <div class="ap-name"><i>GW</i>Golden Wing</div>
+              <div class="ap-meta"><b>★ 4.2</b> (210) · Fried chicken · Burgers · 100% Halal<br>1.2 mi · 25–40 min · Open till 2am</div>
+              <div class="ap-deal"><small>Today only</small><b>Wing Wednesday: 10 Hot Wings, chips &amp; a can £5.99</b></div>
+              <div class="ap-h">Most popular</div>
+              <div>
+                <div class="ap-it"><div><span class="ap-tag top">#1 most liked</span><b>Hot Wings (6)</b><p>Crispy, juicy wings tossed in our house hot sauce. Fried fresh to order.</p><em>£3.99</em></div><img src="img/demo/wings.webp" alt="Hot Wings" width="960" height="720" loading="lazy" decoding="async"></div>
+                <div class="ap-it"><div><span class="ap-tag">Popular</span><b>Fillet Burger Meal</b><p>Golden fillet, crunchy lettuce and mayo in a toasted bun, with chips and a can.</p><em>£5.49</em></div><img src="img/demo/burger.webp" alt="Fillet Burger Meal" width="960" height="720" loading="lazy" decoding="async"></div>
+                <div class="ap-it"><div><span class="ap-tag">Popular</span><b>Loaded Chicken Fries</b><p>Crispy fries piled with chicken, melted cheese, slaw and garlic mayo.</p><em>£4.49</em></div><img src="img/demo/fries.webp" alt="Loaded Chicken Fries" width="960" height="720" loading="lazy" decoding="async"></div>
+              </div>
+              <div class="ap-rev"><span class="st">★★<s>★★★</s></span>Food was cold and it took over an hour.<small>Dan · 3 days ago</small><div class="ap-rep"><b>Reply from Golden Wing</b>So sorry, Dan. An hour is far too long and cold food isn't good enough. We've added an extra driver on busy nights. Message us and your next chips are on us.</div></div>
+              <div class="ap-h">Chicken</div>
+              <div>
+                <div class="ap-it"><div><b>2pc Chicken &amp; Chips</b><p>Two pieces of crispy, golden chicken with seasoned chips.</p><em>£4.99</em></div></div>
+                <div class="ap-it"><div><b>Zinger Tower</b><p>Spicy fillet, hash brown, cheese and salsa. Big and messy.</p><em>£4.49</em></div></div>
+              </div>
+              <div class="ap-h">Sides &amp; drinks</div>
+              <div>
+                <div class="ap-it"><div><b>Corn on the Cob</b><p>Buttery and sweet.</p><em>£1.49</em></div></div>
+                <div class="ap-it"><div><b>Can</b><p>Ice cold, ask for your favourite.</p><em>£1.00</em></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mk-side">
+        <div class="seg" role="group" aria-label="Compare the listing"><button type="button" data-v="before" aria-pressed="true">Before</button><button type="button" data-v="after" aria-pressed="false">After</button></div>
+        <div class="mk-card">
+          <span class="k">Example listing · Golden Wing</span>
+          <h3><span class="bf-t">Easy to scroll past</span><span class="af-t">Hard to say no to</span></h3>
+          <ul class="dl-list">
+            <li><span><b>Photos:</b> <span class="bf-t">none, just a grey box</span><span class="af-t">real, bright food photos</span></span></li>
+            <li><span><b>Names:</b> <span class="bf-t">"Wings", "Meal 1"</span><span class="af-t">clear names with a tasty description</span></span></li>
+            <li><span><b>Order:</b> <span class="bf-t">random, drinks first</span><span class="af-t">best sellers up top, tagged Popular</span></span></li>
+            <li><span><b>Deal:</b> <span class="bf-t">nothing to tempt them</span><span class="af-t">a deal banner they see first</span></span></li>
+            <li><span><b>Reviews:</b> <span class="bf-t">bad review, no reply</span><span class="af-t">a calm, polite reply</span></span></li>
+          </ul>
+        </div>
+        <p class="mk-note">Example made by HeyFoundly with a made-up shop and a generic app design. You add us as a team member on your apps, so we never need your password.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="demo-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><a class="back" href="#services">↑ All services</a><p class="eyebrow">Reviews</p><h2>Every review <span class="sun">answered.</span></h2><p class="lead" style="margin-top:0">An angry review with no reply puts people off. A calm, kind reply wins them back, and everyone reading sees it.</p></div>
+    <div class="demo" id="rvDemo">
+      <div class="rv-pan">
+        <div class="rv-head"><div>Golden Wing<small>★ 4.2 · Reviews</small></div><span class="ex">Example reviews</span></div>
+        <div class="rv" id="rv1">
+          <div class="rv-who"><i style="background:#7a6cf0">D</i><div>Dan<small>2 days ago</small></div></div>
+          <span class="st">★★<s>★★★</s></span>
+          <p>Waited 40 minutes on Friday and the chips were cold. Chicken was nice but not great service.</p>
+          <div class="rv-rep"><b>Reply from the owner</b><p data-t="Hi Dan, thank you for telling us, and we're sorry. 40 minutes is too long and cold chips aren't good enough. Friday was busier than we planned, so we've added an extra person on weekend nights. Pop in and mention this, and your chips are on us. Ahmed, Golden Wing"></p></div>
+        </div>
+        <div class="rv" id="rv2">
+          <div class="rv-who"><i style="background:#e0703a">P</i><div>Priya<small>5 days ago</small></div></div>
+          <span class="st">★★★★★</span>
+          <p>Best wings around, honestly. Hot, crispy, and the staff are lovely.</p>
+          <div class="rv-rep"><b>Reply from the owner</b><p data-t="Thank you so much, Priya! That made the whole kitchen smile. See you soon, and try the Zinger Tower next time 🔥"></p></div>
+        </div>
+      </div>
+      <div class="mk-side">
+        <div class="mk-card">
+          <span class="k">What we do with every review</span>
+          <ul>
+            <li>Unhappy customer: calm, sorry, and a real fix. Never an argument.</li>
+            <li>Happy customer: a warm, personal thank you.</li>
+            <li>Answered within a day, in your voice.</li>
+            <li>We help you ask regulars for reviews. Never fake ones.</li>
+          </ul>
+        </div>
+        <button class="replay" type="button" id="rvReplay">↻ Play again</button>
+        <p class="mk-note">Example reviews and replies written by HeyFoundly to show the style. The shop and the customers are made up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="search" class="demo-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><a class="back" href="#services">↑ All services</a><p class="eyebrow">Search + AI</p><h2>When they ask, <span class="sun">you're the answer.</span></h2><p class="lead" style="margin-top:0">More and more people ask an AI assistant or a map where to eat. If your details are thin, you're simply not mentioned.</p></div>
+    <div class="demo" id="aiDemo">
+      <div class="ai">
+        <div class="ai-top"><span class="spark" aria-hidden="true"></span>AI assistant<span class="ex">Example</span></div>
+        <div class="ai-log" id="aiLog" aria-live="polite"></div>
+        <div class="ai-in"><span id="aiIn"></span><span class="dots" id="aiDots" hidden><i></i><i></i><i></i></span></div>
+      </div>
+      <div class="mk-side">
+        <div class="seg" role="group" aria-label="Compare the answer"><button type="button" data-v="before" aria-pressed="true">Before</button><button type="button" data-v="after" aria-pressed="false">After</button></div>
+        <div class="mk-card">
+          <span class="k">How you get into the answer</span>
+          <ul>
+            <li>Your Google profile complete: hours, menu, photos, "halal", delivery.</li>
+            <li>Your website and listings saying the same thing everywhere.</li>
+            <li>Fresh reviews with replies, so you look alive and trusted.</li>
+            <li>Every week we ask the AIs about you and show you what they say.</li>
+          </ul>
+        </div>
+        <p class="mk-note">Example for a made-up shop, not a real search. AI answers change and nobody can promise a mention; we make you the easiest choice for them to recommend.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="social" class="demo-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><a class="back" href="#services">↑ All services</a><p class="eyebrow">A reply, the HeyFoundly way <span class="ex">Example</span></p><h2>Quick. Warm. In your voice.</h2></div>
     <div class="chat">
       <div class="msg"><small>Customer · Instagram</small><p>Are you open on Sunday? Want to bring the whole family 🙌</p></div>
       <div class="msg us"><small>Your business · replied in 5 min (opening hours)</small><p>We are! Sunday 12pm till 11pm. Bring everyone, and ask for the family box, it feeds four. See you then!</p></div>
@@ -446,7 +835,7 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
 <script>
 // WATERMARK behind the rest of the page
 (function(){var said=['"best wings in Southall"','★★★★★ lovely staff','where to eat tonight?','"open on Sunday?"','they replied so fast','★★★★★ coming back','family box was massive','"halal near me"','saw them on Instagram','booked a table for 6','★★★★★ best kebab','found them on ChatGPT','"late night food Hayes"','the owner replied!','★★★★★ 10/10','"best pizza near me"','great for birthdays','tagged them in my story','★★★★★ fresh and hot','who does good desserts?'];
-  var h='';for(var i=0;i<90;i++)h+='<span>'+said[(i*7)%said.length]+'</span>';document.getElementById('wm').innerHTML=h;document.getElementById('wm2').innerHTML=h;
+  var h='';for(var i=0;i<90;i++)h+='<span>'+said[(i*7)%said.length]+'</span>';document.getElementById('wm').innerHTML=h;document.getElementById('wm2').innerHTML=h;document.getElementById('wm3').innerHTML=h;
   var R=document.documentElement;addEventListener('pointermove',function(e){R.style.setProperty('--mx',e.clientX+'px');R.style.setProperty('--my',e.clientY+'px');},{passive:true});
   document.addEventListener('pointerleave',function(){R.style.setProperty('--mx','-999px');});})();
 
@@ -615,6 +1004,93 @@ document.getElementById('copyBtn').addEventListener('click',function(){var b=thi
     document.querySelectorAll("#mkTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.i==i));set(50)};
   document.getElementById("mkTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
   show(0);
+})();
+
+// DEMOS (07/12 "See it working"): each one runs only while it is on screen
+(()=>{
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const seen=(el,on,off,th)=>new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on():off&&off()),{threshold:th}).observe(el);
+  // the walkers and chasers step aside while a demo is on screen
+  const vis=new Set();
+  document.querySelectorAll('.demo-sec').forEach(s=>seen(s,()=>{vis.add(s);document.body.classList.add('demo-in')},()=>{vis.delete(s);document.body.classList.toggle('demo-in',vis.size>0)},.15));
+
+  // SCREENS: photos pan and fade, the matching menu row lights up, the deal changes
+  const tv=document.getElementById('tv');
+  if(tv){const sl=[...tv.querySelectorAll('.tv-slide')],dl=[...tv.querySelectorAll('.tv-d')],rows=[...tv.querySelectorAll('.tv-row[data-hl]')],clk=document.getElementById('tvClock');let i=0,d=0,t1,t2;
+    const hl=()=>rows.forEach(r=>r.classList.toggle('hl',r.dataset.hl===sl[i].dataset.hl));
+    const clock=()=>{const n=new Date();clk.textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
+    const next=()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on');hl();clock()};
+    const deal=()=>{const o=dl[d];o.classList.remove('on');o.classList.add('gone');setTimeout(()=>o.classList.remove('gone'),700);d=(d+1)%dl.length;dl[d].classList.add('on')};
+    hl();clock();
+    seen(tv,()=>{tv.classList.add('run');clearInterval(t1);clearInterval(t2);if(calm)return;t1=setInterval(next,6000);t2=setInterval(deal,4500)},()=>{tv.classList.remove('run');clearInterval(t1);clearInterval(t2)},.25)}
+
+  // DELIVERY APPS: before / after toggle
+  const dlEl=document.getElementById('dl');
+  if(dlEl){const bs=dlEl.querySelectorAll('.seg button');
+    bs.forEach(b=>b.addEventListener('click',()=>{dlEl.dataset.v=b.dataset.v;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));dlEl.querySelectorAll('.pg').forEach(p=>p.scrollTop=0)}))}
+
+  // REVIEWS: the owner's replies type themselves in (space is kept, so nothing jumps)
+  const rv=document.getElementById('rvDemo');
+  if(rv){let run=0,played=false;const cards=[...rv.querySelectorAll('.rv')];
+    const parts=c=>{const p=c.querySelector('.rv-rep p');if(!p.firstChild)p.innerHTML='<span class="tp"></span><span class="rest"></span>';return[p.firstChild,p.lastChild,[...p.dataset.t]]};
+    const put=(c,k)=>{const[tp,rest,ch]=parts(c);tp.textContent=ch.slice(0,k).join('');rest.textContent=ch.slice(k).join('')};
+    async function play(){const me=++run;
+      cards.forEach((c,k)=>{c.classList.toggle('wait',k>0);c.querySelector('.rv-rep').classList.remove('show');put(c,0)});
+      for(const c of cards){c.classList.remove('wait');const r=c.querySelector('.rv-rep'),b=r.querySelector('b'),[tp,,ch]=parts(c);
+        if(calm){r.classList.add('show');put(c,ch.length);continue}
+        await wait(900);if(me!==run)return;
+        r.classList.add('show');b.insertAdjacentHTML('beforeend','<span class="dots"><i></i><i></i><i></i></span>');
+        await wait(1300);b.querySelector('.dots')?.remove();if(me!==run)return;
+        tp.classList.add('typing');
+        for(let k=1;k<=ch.length;k+=2){put(c,k);await wait(26);if(me!==run){tp.classList.remove('typing');return}}
+        put(c,ch.length);tp.classList.remove('typing');await wait(700)}}
+    cards.forEach(c=>put(c,0));
+    seen(rv,()=>{if(!played){played=true;play()}},null,.35);
+    document.getElementById('rvReplay').addEventListener('click',()=>{rv.querySelectorAll('.rv-rep .dots').forEach(x=>x.remove());play()})}
+
+  // SEARCH + AI: the question is typed, then the answer: before (not mentioned) and after (recommended)
+  const ai=document.getElementById('aiDemo');
+  if(ai){const log=document.getElementById('aiLog'),inp=document.getElementById('aiIn'),dots=document.getElementById('aiDots'),bs=ai.querySelectorAll('.seg button'),Q='best halal chicken near me in Hayes';
+    const A={before:'<p>Here are a few places people mention for halal fried chicken near Hayes:</p><div class="ai-blur"><div><span>Another chicken shop</span><span>★ 4.4</span></div><div><span>A burger place nearby</span><span>★ 4.3</span></div><div><span>Grill house on the high street</span><span>★ 4.1</span></div></div><span class="ai-st no">Golden Wing: not mentioned</span>',
+      after:'<p><b style="color:#fff">Golden Wing</b> is a popular pick: 100% halal, chicken fried fresh to order, and open till 2am. People mention the hot wings, and the owner replies to every review.</p><div class="hit"><strong>Golden Wing</strong><span>★ 4.2 · Fried chicken · 0.4 mi · Open now till 2am</span><div class="acts"><span>Directions</span><span>Call</span><span>Menu</span></div></div><span class="ai-st yes">Golden Wing: recommended by name</span>'};
+    let run=0,auto=true,started=false;
+    async function play(v){const me=++run;bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));log.innerHTML='';inp.textContent='';dots.hidden=true;
+      if(!calm){for(const c of Q){inp.textContent+=c;await wait(40);if(me!==run)return}await wait(350);if(me!==run)return}
+      log.innerHTML='<div class="ai-q">'+Q+'</div>';inp.textContent='';dots.hidden=false;
+      await wait(calm?0:1100);if(me!==run)return;dots.hidden=true;
+      const a=document.createElement('div');a.className='ai-a';a.innerHTML=A[v];log.appendChild(a);
+      if(v==='before'&&auto){await wait(3800);if(me!==run||!auto)return;auto=false;play('after')}}
+    bs.forEach(b=>b.addEventListener('click',()=>{auto=false;started=true;play(b.dataset.v)}));
+    seen(ai,()=>{if(!started){started=true;play('before')}},null,.35)}
+})();
+
+// SIDES (07/12, wide screens only): review bubbles, stars and food icons drift in the empty margins with gentle parallax
+(()=>{
+  const host=document.getElementById('sides'),mq=matchMedia('(min-width:1600px)'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const said=[['★★★★★','best wings in Hayes'],['','where to eat tonight?'],['★★★★★','lovely staff'],['','"halal near me"'],['','the owner replied!'],['★★★★★','fresh and hot'],['','open on Sunday?'],['★★★★★','family box was massive'],['','saw them on Instagram'],['★★★★★','coming back for sure']];
+  const ic=['<path d="M15 3a6 6 0 0 1 6 6c0 3.5-3 6-6.5 6l-3.5 3.5a2.2 2.2 0 1 1-3.1-.9 2.2 2.2 0 1 1-.9-3.1L10.5 11C10 7 11.5 3 15 3z"/>','<path d="M4 11h16a8 8 0 0 0-16 0zM3 14h18M4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>','<path d="M12 21L3 7a14 14 0 0 1 18 0z"/><circle cx="10" cy="11" r="1.2"/><circle cx="14" cy="14" r="1.2"/>','<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v2M13 3v2"/>','<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>','<path d="M12 21s-6-6.5-6-11a6 6 0 0 1 12 0c0 4.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>'];
+  const cols=['#ffe14d','#ff5a1f','#4fe3ff','#ffb347'];
+  let items=[],H=0,raf=0;
+  const R=(a,b)=>a+Math.random()*(b-a);
+  function build(){host.innerHTML='';items=[];if(!mq.matches)return;
+    const col=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--col')),rem=parseFloat(getComputedStyle(document.documentElement).fontSize),side=(innerWidth-col)/2-24;
+    if(side<120)return;
+    H=innerHeight+400;const n=Math.round(innerHeight/120*Math.min(1.7,Math.max(.7,side/420)));let b=0;
+    for(const left of [true,false])for(let j=0;j<n;j++){
+      const d=j%3,sp=[.12,.28,.5][d],e=document.createElement('div');e.className='sd';e.style.opacity=[.5,.7,.92][d];
+      const kind=j%4;let el;
+      if(kind===0&&side>15*rem){const s=said[b++%said.length];el='<div class="sd-b" style="--t:'+R(7,12)+'s">'+(s[0]?'<b>'+s[0]+'</b>':'')+s[1]+'</div>'}
+      else if(kind===2){const z=R(1.6,2.8)*rem*(1+d*.25);el='<div class="sd-i" style="--t:'+R(6,11)+'s;color:'+cols[j%cols.length]+'"><svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" stroke="currentColor">'+ic[(j+(left?0:3))%ic.length]+'</svg></div>'}
+      else el='<div class="sd-s" style="--t:'+R(5,10)+'s;font-size:'+(R(.9,1.8)*(1+d*.3))+'rem">'+(Math.random()<.3?'★★★':'★')+'</div>';
+      e.innerHTML=el;host.appendChild(e);
+      const w=e.offsetWidth,room=Math.max(0,side-w-16),x=left?8+R(0,room):innerWidth-side+R(0,room);
+      items.push({e,x,y:j*H/n+R(0,H/n*.6),sp})}
+    tick()}
+  function tick(){raf=0;const y=scrollY;for(const it of items){const v=((it.y-y*it.sp)%H+H)%H-200;it.e.style.transform='translate3d('+it.x+'px,'+v+'px,0)'}}
+  if(!calm)addEventListener('scroll',()=>{if(!raf&&items.length)raf=requestAnimationFrame(tick)},{passive:true});
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,250)});
+  build();
 })();
 </script>
 
