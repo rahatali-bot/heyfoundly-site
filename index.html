@@ -249,8 +249,8 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;gap:12px;justify-con
 section,footer,.bigfoot,.ticker{position:relative;z-index:1}
 
 /* 07/12 big monitors: scale the whole design up so it looks like the laptop view, not a narrow strip */
-@media (min-width:1800px){html{zoom:1.25}}
-@media (min-width:2300px){html{zoom:1.5}}
+@media (min-width:1800px){html{font-size:125%}.wrap{max-width:1420px}}
+@media (min-width:2300px){html{font-size:150%}.wrap{max-width:1700px}}
 </style>
 
 <nav>
@@ -393,7 +393,8 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var said=['"best wings in Southall"','★★★★★ lovely staff','where to eat tonight?','"open on Sunday?"','they replied so fast','★★★★★ coming back','family box was massive','"halal near me"','saw them on Instagram','booked a table for 6','★★★★★ best kebab','found them on ChatGPT','"late night food Hayes"','the owner replied!','★★★★★ 10/10','"best pizza near me"','great for birthdays','tagged them in my story','★★★★★ fresh and hot','who does good desserts?'];
 var dark=document.getElementById('wordsDark'),lit=document.getElementById('wordsLit'),html='';
-for(var i=0;i<120;i++){var w=said[i%said.length];html+=(i===51?'<span class="you">YOUR BUSINESS</span>':'<span'+(w.charAt(0)==='★'?' class="st"':'')+'>'+w+'</span>');}
+var fs=parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1,nW=Math.min(320,Math.max(120,Math.round(130*innerWidth*innerHeight/(1440*900)/(fs*fs))));
+for(var i=0;i<nW;i++){var w=said[(i+Math.floor(i/17))%said.length];html+=(i===51?'<span class="you">YOUR BUSINESS</span>':'<span'+(w.charAt(0)==='★'?' class="st"':'')+'>'+w+'</span>');}
 dark.innerHTML=html;lit.innerHTML=html;
 var H=document.getElementById('top'),auto=true,ax=0;
 function setL(x,y){H.style.setProperty('--x',x+'px');H.style.setProperty('--y',y+'px');}
