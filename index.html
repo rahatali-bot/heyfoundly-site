@@ -247,6 +247,10 @@ footer .wrap{padding-block:36px;display:flex;flex-wrap:wrap;gap:12px;justify-con
 @media (prefers-reduced-motion:no-preference){.wmt{animation:wmdrift 120s linear infinite alternate}@keyframes wmdrift{to{transform:rotate(-8deg) translateY(-12vh)}}}
 .spot{z-index:1}
 section,footer,.bigfoot,.ticker{position:relative;z-index:1}
+
+/* 07/12 big monitors: scale the whole design up so it looks like the laptop view, not a narrow strip */
+@media (min-width:1800px){html{zoom:1.25}}
+@media (min-width:2300px){html{zoom:1.5}}
 </style>
 
 <nav>
