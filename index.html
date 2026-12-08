@@ -7,12 +7,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a live 3D night city fills the hero (searches stream to one glowing shop); below, glass panels on deep ink, one ember accent. Single dark look by design. */
+/* 08/12 fallbacks sized like Inter/Anton, so nothing reflows (jumps) when the web fonts arrive */
+@font-face{font-family:"Inter Fallback";font-weight:100 599;src:local("Arial"),local("ArialMT");size-adjust:106.5%;ascent-override:90.9%;descent-override:22.6%;line-gap-override:0%}
+@font-face{font-family:"Inter Fallback";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:102%;ascent-override:95%;descent-override:23.6%;line-gap-override:0%}
+@font-face{font-family:"Anton Fallback";src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:69.4%;ascent-override:170%;descent-override:47.6%;line-gap-override:0%}
 :root{
   color-scheme:dark;
   --bg:#06090f; --bg-2:#0b1220; --glass:rgba(255,255,255,.045); --edge:rgba(255,255,255,.10);
   --fg:#eef2f8; --dim:#9aa6b8; --ember:#ff5a1f; --ember-2:#ffb347; --cyan:#4fe3ff;
-  --display:"Anton","Impact","Arial Narrow",sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Anton","Anton Fallback","Impact","Arial Narrow",sans-serif;
+  --body:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
@@ -293,9 +297,10 @@ section,footer,.bigfoot,.ticker{position:relative;z-index:1}
 .seg button{min-height:46px;min-width:110px;border:0;border-radius:999px;background:transparent;color:var(--fg);font:700 .85rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--sun);color:#050505}
 .replay{justify-self:start;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--fg);font:700 .8rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-body.demo-in #fun,body.demo-in .buddy,body.demo-in .trail,body.demo-in .wm.lit{opacity:0}
-#fun,.buddy,.trail,.wm.lit{transition:opacity .4s}
-@media (max-width:600px){#fun{display:none}}
+/* 08/12 only the chatty walkers and the cursor buddy step aside over demos; the chasers, falling likes and background stay put */
+body.demo-in .walker,body.demo-in .buddy{opacity:0}
+.walker,.buddy{transition:opacity .4s}
+@media (max-width:600px){.walker{display:none}}
 
 /* screens: a TV menu board */
 .tv-wrap{display:grid;justify-items:center;gap:26px}
@@ -419,6 +424,7 @@ body.demo-in #fun,body.demo-in .buddy,body.demo-in .trail,body.demo-in .wm.lit{o
 
 /* search + AI: a generic assistant chat */
 .ai{border-radius:22px;background:rgba(11,18,32,.85);border:1px solid var(--edge);padding:18px;display:grid;grid-template-rows:auto 1fr auto;gap:14px;min-height:31rem;box-shadow:0 40px 90px -50px var(--ember)}
+@media (max-width:420px){.ai{min-height:35rem}} /* 08/12 room for the longest answer on small phones, so nothing below gets pushed */
 .ai-top{display:flex;align-items:center;gap:10px;font:600 .9rem/1 var(--body);color:var(--dim)}
 .ai-top .ex{margin-left:auto}
 .ai-log{display:grid;gap:14px;align-content:start}
@@ -834,10 +840,12 @@ body.demo-in #fun,body.demo-in .buddy,body.demo-in .trail,body.demo-in .wm.lit{o
 <div class="buddy" id="buddy" aria-hidden="true">⭐</div>
 
 <script>
+// 08/12 the word walls are filled only once the web fonts are in, so they never re-wrap (jump) when the fonts swap
+window.__hfFonts=document.fonts?Promise.all(['700 1em Inter','400 1em Inter','1em Anton'].map(function(f){return document.fonts.load(f).catch(function(){});})):Promise.resolve();
 // WATERMARK behind the rest of the page
 (function(){var said=['"best wings in Southall"','★★★★★ lovely staff','where to eat tonight?','"open on Sunday?"','they replied so fast','★★★★★ coming back','family box was massive','"halal near me"','saw them on Instagram','booked a table for 6','★★★★★ best kebab','found them on ChatGPT','"late night food Hayes"','the owner replied!','★★★★★ 10/10','"best pizza near me"','great for birthdays','tagged them in my story','★★★★★ fresh and hot','who does good desserts?'];
-  var h='';for(var i=0;i<90;i++)h+='<span>'+said[(i*7)%said.length]+'</span>';document.getElementById('wm').innerHTML=h;document.getElementById('wm2').innerHTML=h;document.getElementById('wm3').innerHTML=h;
-  var R=document.documentElement;addEventListener('pointermove',function(e){R.style.setProperty('--mx',e.clientX+'px');R.style.setProperty('--my',e.clientY+'px');},{passive:true});
+  var h='';for(var i=0;i<90;i++)h+='<span>'+said[(i*7)%said.length]+'</span>';window.__hfFonts.then(function(){document.getElementById('wm').innerHTML=h;document.getElementById('wm2').innerHTML=h;document.getElementById('wm3').innerHTML=h;});
+  var R=document.documentElement;addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;R.style.setProperty('--mx',e.clientX+'px');R.style.setProperty('--my',e.clientY+'px');},{passive:true});
   document.addEventListener('pointerleave',function(){R.style.setProperty('--mx','-999px');});})();
 
 // SPOTLIGHT hero: the cursor is a torch that reveals what people are saying
@@ -847,7 +855,7 @@ var said=['"best wings in Southall"','★★★★★ lovely staff','where to ea
 var dark=document.getElementById('wordsDark'),lit=document.getElementById('wordsLit'),html='';
 var fs=parseFloat(getComputedStyle(document.documentElement).fontSize)/16||1,nW=Math.min(320,Math.max(120,Math.round(130*innerWidth*innerHeight/(1440*900)/(fs*fs))));
 for(var i=0;i<nW;i++){var w=said[(i+Math.floor(i/17))%said.length];html+=(i===51?'<span class="you">YOUR BUSINESS</span>':'<span'+(w.charAt(0)==='★'?' class="st"':'')+'>'+w+'</span>');}
-dark.innerHTML=html;lit.innerHTML=html;
+window.__hfFonts.then(function(){dark.innerHTML=html;lit.innerHTML=html;});
 var H=document.getElementById('top'),auto=true,ax=0;
 function setL(x,y){H.style.setProperty('--x',x+'px');H.style.setProperty('--y',y+'px');}
 H.addEventListener('pointermove',function(e){auto=false;var r=H.getBoundingClientRect();setL(e.clientX-r.left,e.clientY-r.top);},{passive:true});
